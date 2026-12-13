@@ -16,9 +16,9 @@ export function merchantField(target: string): string {
     const aid = tlv("00", "A000000677010111")  // 00 รหัส aid ค่ามาตรฐาน QR Code Tag กำหนดประเภทข้อมูล และ AID รหัสระบบพร้อมเพย์
     const account = 
         target.length === 13 
-        ? tlv("02", target)  //  02 ตรวจสอบ บัตรประชาชน 13 หลัก
-        : tlv("01", formatPhone(target)) //  01 ตรวจสอบเบอร์โทร
-    return tlv("29", aid + account) // ฟิลด์ 29 น่าจะข้อมูลบัญชีผู้รับเงินของ PromptPay
+        ? tlv("02", target)  //  เลขบัตรประชาชน ใช้ ID ย่อย 02
+        : tlv("01", formatPhone(target)) //  เบอร์โทร ใช้ ID ย่อย 01
+    return tlv("29", aid + account) 
     
 }
 
