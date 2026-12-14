@@ -1,75 +1,44 @@
-# React + TypeScript + Vite
+# PromptPay QR Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+เว็บสร้าง QR Code พร้อมเพย์ กรอกเบอร์มือถือหรือเลขบัตรประชาชน ใส่ยอดเงิน แล้วสแกนจ่ายผ่านแอปธนาคารได้จริง
 
-Currently, two official plugins are available:
+🔗 **Live:** https://qr-generator-8s2.pages.dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ฟีเจอร์
 
-## React Compiler
+- รองรับเบอร์มือถือ (10 หลัก) และเลขบัตรประชาชน (13 หลัก)
+- จัดรูปแบบตอนพิมพ์ เช่น `081 234 5678` และ `1 2345 67890 12 1`
+- ตรวจสอบเลขก่อนสร้าง QR: เบอร์ต้องขึ้นต้นด้วย 06/08/09 และเลขบัตรต้องผ่าน check digit
+- ยอดเงินไม่บังคับ ถ้าไม่ใส่ ผู้จ่ายจะกรอกยอดเองในแอป
+- ปุ่มสร้างจะกดไม่ได้จนกว่าข้อมูลจะถูกต้อง
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## เทคโนโลยี
 
-## Expanding the ESLint configuration
+TypeScript, React + Vite, Bun, [qrcode](https://www.npmjs.com/package/qrcode), Cloudflare Pages
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## วิธีรัน
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+ต้องติดตั้ง [Bun](https://bun.sh) ก่อน
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/Au-Piyawat/qr-generator.git
+cd qr-generator
+bun install
+bun run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+เปิด http://localhost:5173
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `bun test`: รันเทสต์
+- `bun run build`: build สำหรับ deploy (ได้โฟลเดอร์ `dist`)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## โครงสร้างไฟล์
 
 ```
+src/lib/promptpay.ts   สร้างข้อความ QR (TLV + CRC16)
+src/lib/validate.ts    ตรวจสอบเบอร์ เลขบัตร และยอดเงิน
+src/lib/format.ts      จัดรูปแบบตัวเลขตอนพิมพ์
+src/App.tsx            หน้าเว็บ
+tests/                 เทสต์ของไฟล์ใน lib
+```
+
