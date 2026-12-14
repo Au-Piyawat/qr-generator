@@ -17,10 +17,28 @@ button {
   margin-top: 12px;
   padding: 12px;
   font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  background: rgb(26, 1, 1);          
   cursor: pointer;
+}
+
+button:disabled {
+  background: #bdbdbd;      
+  cursor: not-allowed;       /* เมาส์เป็นรูปห้าม */
 }
 
 .result {
   margin-top: 24px;
   text-align: center;
+}
+
+h1 {
+  line-height: 1.2;   /* ระยะบรรทัด = 1.2 เท่าของขนาดตัวหนังสือนั้นๆ */
+}
+
+.error {
+  color: #d32f2f;
+  margin: 4px 0;
 }

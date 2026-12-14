@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import QRCode from "qrcode"
-import { generatePayload } from "./lib/promptpay"
-import "./App.css"
+import { formatAmount, generatePayload } from "./lib/promptpay"
 import { validateAmount, validateTarget } from "./lib/validate"
 import { formatTargetDisplay } from "./lib/format"
+import "./App.css"
+
 
 function App() {
   const [target, setTarget] = useState("")
@@ -18,7 +19,7 @@ function App() {
 
 
   async function handleGenerate() {
-    if (!isValid) return      // กันไว้อีกชั้น (ปกติปุ่มกดไม่ได้อยู่แล้ว)
+    if (!isValid) return     
     const amountNumber = amount === "" ? undefined : Number(amount)
     const payload = generatePayload(target, amountNumber)
     const image = await QRCode.toDataURL(payload, { width: 280 })
@@ -55,7 +56,7 @@ function App() {
 
       {target !== "" && targetError !== "" && <p className="error">{targetError}</p>}
 
-      <label>จำนวนเงิน — ไม่บังคับ</label>
+      <label>จำนวนเงิน - ไม่บังคับ</label>
       <input
         value={amount}
         onChange={(e) => handleAmountChange(e.target.value)}
@@ -71,7 +72,7 @@ function App() {
         <div className="result">
           <img src={qrImage} alt="PromptPay QR" />
           <p>{formatTargetDisplay(qrTarget)}</p>
-          <p>{qrAmount === "" ? "ไม่ระบุจำนวน" : `${qrAmount} บาท`}</p>
+          <p>{qrAmount === "" ? "ไม่ระบุจำนวน" : `${formatAmount(Number(qrAmount))} บาท`}</p>
         </div>
       )}
     </main>
